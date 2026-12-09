@@ -1,91 +1,308 @@
 
 # BetPilot
 
-Aplicação desktop para organização e controle de operações no contexto de apostas esportivas.
+Aplicação desktop para gerenciamento de operações financeiras no contexto de apostas esportivas, integrando automação de processos, inteligência artificial multimodal, serviços em nuvem e recursos colaborativos.
 
-**Python | SQLAlchemy | SQLite | CustomTkinter | Git**
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Render](https://img.shields.io/badge/Render-000000?logo=render&logoColor=white)
+![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?logo=pytest&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D6)
+![Version](https://img.shields.io/badge/Version-2.4.1-blue)
 
-[Versão 2.4.1](https://github.com/wander3251/BetPilot-Releases/releases/tag/v2.4.1) · [Histórico de versões](https://github.com/wander3251/BetPilot-Releases/releases)
+[Versão atual](https://github.com/wander3251/BetPilot-Releases/releases/tag/v2.4.1) | [Histórico de versões](https://github.com/wander3251/BetPilot-Releases/releases)
+
+---
 
 ## Sobre o projeto
 
-O BetPilot é um projeto autoral de engenharia de software criado para centralizar registros de operações, cálculos e movimentações financeiras em uma aplicação desktop.
+O BetPilot é um projeto autoral de Engenharia de Software desenvolvido a partir da necessidade de centralizar informações, organizar operações, automatizar tarefas repetitivas e reduzir inconsistências em controles financeiros manuais.
 
-Seu desenvolvimento tem como foco a automação de tarefas, a integridade dos dados, a confiabilidade dos cálculos e a experiência do usuário.
+O sistema combina uma aplicação desktop, bancos de dados relacionais, serviços em nuvem, integração com APIs externas e recursos de inteligência artificial.
+
+Seu desenvolvimento é orientado por princípios de modularidade, integridade dos dados, confiabilidade, usabilidade e melhoria contínua.
 
 ## Principais funcionalidades
 
+- Dashboard com indicadores financeiros consolidados.
 - Cadastro e gerenciamento de operações e contas.
-- Controle de movimentações financeiras.
+- Controle de saldos e movimentações financeiras.
 - Motor de cálculos baseado em regras de negócio.
-- Dashboard de acompanhamento de informações.
-- Gerenciamento, arquivamento e restauração de bases de dados.
-- Proteção contra duplicidade de lançamentos financeiros.
+- Interpretação de imagens utilizando IA multimodal.
+- Preenchimento assistido de operações.
+- Pesquisa e organização de partidas esportivas com IA.
+- Criação de grupos e compartilhamento de informações entre usuários.
+- Sincronização de dados colaborativos por serviços em nuvem.
+- Backup, arquivamento e restauração de bases de dados.
+- Proteção contra duplicidade de lançamentos.
 - Distribuição de atualizações por instaladores para Windows.
 
-## Arquitetura do software
+---
 
-O projeto adota uma arquitetura em camadas, separando a interface gráfica, as regras de negócio e a persistência dos dados.
+## Inteligência artificial aplicada
+
+A inteligência artificial está presente tanto nas funcionalidades do produto quanto no processo de desenvolvimento do software.
+
+### Interpretação multimodal de imagens
+
+O BetPilot permite anexar capturas de tela para que a inteligência artificial interprete as informações visuais e as transforme em dados estruturados utilizados pela aplicação.
+
+O recurso auxilia na montagem de operações, reduzindo a necessidade de preenchimento manual.
 
 ```mermaid
 flowchart TD
-    A["Interface gráfica"] --> B["Services - Regras de negócio"]
-    B --> C["Repositories - Acesso aos dados"]
-    C --> D["SQLAlchemy - ORM"]
-    D --> E[("SQLite")]
+    A["Captura de tela"] --> B["Interpretação por IA multimodal"]
+    B --> C["Extração de informações"]
+    C --> D["Estruturação dos dados"]
+    D --> E["Preenchimento da operação"]
+    E --> F["Conferência pelo usuário"]
 ```
 
-Essa organização busca facilitar a manutenção, a evolução das funcionalidades e a realização de testes.
+A funcionalidade explora conceitos de:
 
-### Desafios de engenharia
+- Inteligência artificial multimodal.
+- Processamento de informações não estruturadas.
+- Extração e estruturação de dados.
+- Integração entre modelos de linguagem e aplicações convencionais.
+- Automação de tarefas repetitivas.
+
+### Jogos do Dia
+
+Módulo que utiliza inteligência artificial para auxiliar na pesquisa e organização de informações sobre partidas esportivas, disponibilizando os resultados em uma interface integrada ao BetPilot.
+
+O recurso envolve:
+
+- Pesquisa e organização assistida por IA.
+- Integração com provedores externos de dados esportivos.
+- Consumo de APIs REST.
+- Normalização e estruturação de informações.
+- Configuração de ligas e filtros por data.
+- Persistência de snapshots diários.
+- Tratamento de fusos horários.
+- Comunicação com serviços em nuvem.
+
+O objetivo é centralizar informações e reduzir o trabalho manual de pesquisa.
+
+### Separação entre IA e regras de negócio
+
+A inteligência artificial auxilia na interpretação, extração e organização de informações.
+
+Os cálculos financeiros e as regras críticas de negócio permanecem sob responsabilidade do código convencional, utilizando operações determinísticas.
+
+Essa separação busca combinar a flexibilidade da inteligência artificial com a previsibilidade do software tradicional.
+
+Os dados interpretados devem ser conferidos antes da confirmação de uma operação.
+
+### AI Gateway
+
+Durante a evolução do projeto, também foi explorada uma arquitetura de gateway de inteligência artificial utilizando FastAPI.
+
+Essa iniciativa busca desacoplar a integração com modelos de linguagem da aplicação desktop, facilitando a manutenção e a evolução dos serviços.
+
+Parte dessa arquitetura foi desenvolvida experimentalmente, não representando necessariamente todos os recursos disponíveis na versão pública.
+
+---
+
+## Infraestrutura em nuvem
+
+Além da persistência local, o BetPilot possui integração com uma infraestrutura remota para disponibilizar funcionalidades colaborativas e serviços externos.
+
+A arquitetura combina:
+
+- Serviços de backend desenvolvidos com FastAPI.
+- Hospedagem em nuvem utilizando Render.
+- Persistência remota em PostgreSQL.
+- Comunicação por APIs REST.
+- Integração com provedores externos.
+- Sincronização periódica de informações.
+- Gerenciamento de configurações por variáveis de ambiente.
+
+### Grupo PA — Módulo colaborativo
+
+O Grupo PA é um recurso de colaboração entre usuários do BetPilot.
+
+A funcionalidade permite criar grupos, ingressar por códigos de convite e compartilhar informações e confirmações de operações entre participantes.
+
+O desenvolvimento do módulo envolve:
+
+- Criação e gerenciamento de grupos.
+- Identificação de usuários.
+- Controle de participação.
+- Compartilhamento de informações.
+- Persistência remota de dados.
+- Sincronização periódica por polling.
+- Prevenção de confirmações duplicadas.
+
+Esse módulo representa uma aplicação prática de conceitos de comunicação cliente-servidor, sistemas distribuídos e persistência em nuvem.
+
+---
+
+## Arquitetura do software
+
+O BetPilot utiliza uma organização em camadas, separando a interface gráfica, as regras de negócio, a persistência e as integrações externas.
+
+```mermaid
+flowchart TD
+    UI["BetPilot Desktop - Python / CustomTkinter"]
+
+    UI --> S["Services - Regras de negócio"]
+    S --> R["Repositories - Acesso aos dados"]
+    R --> ORM["SQLAlchemy"]
+    ORM --> LOCAL[("SQLite - Banco local")]
+
+    UI --> API["Gateway / Backend - FastAPI"]
+    API --> CLOUD["Infraestrutura - Render"]
+    CLOUD --> REMOTE[("PostgreSQL - Banco remoto")]
+
+    API --> AI["Serviços de inteligência artificial"]
+    API --> EXT["Provedores de dados esportivos"]
+    CLOUD --> GROUP["Grupo PA - Colaboração"]
+```
+
+*Representação conceitual dos principais componentes e integrações do projeto.*
+
+### Organização em camadas
+
+| Camada | Responsabilidade |
+| --- | --- |
+| Interface | Interação com o usuário e apresentação das informações |
+| Services | Regras de negócio, cálculos e validações |
+| Repositories | Abstração e organização do acesso aos dados |
+| Models | Representação das entidades e relacionamentos |
+| Persistência | Armazenamento e recuperação de informações |
+| Integrações | Comunicação com APIs, IA e serviços remotos |
+
+Essa organização busca reduzir o acoplamento entre componentes, facilitar a manutenção e permitir a evolução incremental das funcionalidades.
+
+---
+
+## Tecnologias utilizadas
+
+| Tecnologia | Aplicação |
+| --- | --- |
+| Python | Desenvolvimento da aplicação e lógica de negócio |
+| CustomTkinter | Interface gráfica desktop |
+| SQLAlchemy | Mapeamento objeto-relacional e persistência |
+| SQLite | Banco de dados local |
+| PostgreSQL | Banco de dados remoto |
+| FastAPI | Backend e integrações de serviços |
+| Render | Hospedagem em nuvem |
+| APIs REST | Comunicação entre sistemas |
+| IA multimodal | Interpretação de imagens |
+| IA generativa | Pesquisa, organização e desenvolvimento assistido |
+| Pytest | Testes automatizados |
+| Git | Controle de versão |
+| GitHub Releases | Distribuição e histórico de versões |
+
+---
+
+## Desafios de engenharia
+
+O desenvolvimento do BetPilot envolve desafios técnicos que vão além da implementação de interfaces gráficas.
+
+Entre os principais estão:
 
 - Integridade e atomicidade das operações financeiras.
-- Consistência dos cálculos.
-- Prevenção de registros duplicados.
-- Compatibilidade de dados entre versões.
+- Consistência e confiabilidade dos cálculos.
+- Prevenção de lançamentos duplicados.
+- Organização de regras de negócio.
+- Modelagem de bancos de dados relacionais.
+- Integração entre persistência local e serviços remotos.
+- Sincronização de informações entre usuários.
+- Comunicação com APIs externas.
 - Tratamento de falhas e exceções.
+- Compatibilidade de dados entre versões.
+- Integração responsável de inteligência artificial.
 - Testes automatizados e prevenção de regressões.
 
-## Inteligência artificial
+---
 
-O BetPilot também representa uma experiência prática de desenvolvimento de software assistido por inteligência artificial.
+## Qualidade e testes automatizados
 
-Ferramentas como ChatGPT e Codex são utilizadas como apoio para:
+O projeto adota testes automatizados como parte do processo de desenvolvimento e manutenção.
 
-- Planejamento de funcionalidades e decisões arquiteturais.
-- Investigação de problemas técnicos.
-- Implementação e revisão de código.
-- Elaboração de testes automatizados.
-- Refatoração e manutenção do sistema.
+### Resultados da versão 2.4.1
 
-As sugestões geradas por IA são analisadas e validadas antes de serem incorporadas ao projeto.
+Publicada em 29/11/2026.
 
-Também foi explorado experimentalmente um AI Gateway utilizando FastAPI, com o objetivo de separar a integração com modelos de linguagem da aplicação desktop.
-
-Os cálculos financeiros e as regras de negócio permanecem sob responsabilidade de funções e validações implementadas em código.
-
-## Qualidade e testes
-
-Resultados reportados nas notas de lançamento da versão 2.4.1, publicada em 29/11/2026:
-
-| Indicador | Resultado |
+| Indicador | Resultado reportado |
 | --- | ---: |
 | Testes automatizados | 666 |
 | Testes aprovados | 657 |
 | Testes ignorados | 9 |
-| Falhas ou erros reportados | 0 |
+| Falhas ou erros | 0 |
 
-O desenvolvimento segue um processo incremental, com correções, melhorias de usabilidade, testes e preocupação com a preservação dos dados existentes.
+Fonte: [Notas de lançamento da versão 2.4.1](https://github.com/wander3251/BetPilot-Releases/releases/tag/v2.4.1).
+
+Os resultados correspondem à execução registrada naquela versão e não representam garantia de ausência de defeitos.
+
+O processo de desenvolvimento contempla:
+
+- Testes de regras de negócio.
+- Validação de cálculos.
+- Verificação de consistência dos dados.
+- Testes de regressão.
+- Tratamento de cenários excepcionais.
+- Compatibilidade com bases de dados anteriores.
+
+---
+
+## Desenvolvimento assistido por inteligência artificial
+
+O BetPilot também representa uma experiência prática de engenharia de software assistida por IA.
+
+Ferramentas como ChatGPT e Codex são utilizadas como apoio durante diferentes etapas do desenvolvimento:
+
+- Levantamento de requisitos.
+- Planejamento de funcionalidades.
+- Análise de alternativas arquiteturais.
+- Implementação e revisão de código.
+- Investigação de problemas técnicos.
+- Elaboração de testes automatizados.
+- Refatoração.
+- Documentação e manutenção.
+
+O uso da inteligência artificial é acompanhado de análise crítica, validação das sugestões, execução de testes e revisão das decisões técnicas.
+
+A IA atua como ferramenta de produtividade e aprendizado, mantendo a responsabilidade pelas decisões e pela qualidade das entregas com o desenvolvedor.
+
+---
+
+## Segurança e integridade dos dados
+
+A preservação das informações é uma preocupação constante na evolução do projeto.
+
+O BetPilot possui recursos relacionados a:
+
+- Criação de backups.
+- Restauração de bases de dados.
+- Arquivamento de informações.
+- Preservação de dados durante atualizações.
+- Proteção contra duplicidade de lançamentos.
+- Separação entre informações financeiras locais e recursos colaborativos.
+- Tratamento de falhas em operações críticas.
+- Gerenciamento de configurações de serviços externos.
+
+---
 
 ## Distribuição e versionamento
 
-Este repositório é destinado à distribuição pública dos instaladores e ao histórico de atualizações do BetPilot.
+Este repositório público é destinado à distribuição dos instaladores e à documentação das versões do BetPilot.
 
 O código-fonte da aplicação é mantido em um repositório privado.
 
-[Consultar versões disponíveis](https://github.com/wander3251/BetPilot-Releases/releases)
+O histórico de lançamentos registra a evolução do produto, incluindo novas funcionalidades, correções, melhorias de usabilidade e estabilidade.
 
-O BetPilot é uma ferramenta de organização e controle e não garante resultados financeiros.
+**Versão pública atual:** 2.4.1.
+
+[Consultar histórico de versões](https://github.com/wander3251/BetPilot-Releases/releases)
+
+O BetPilot é uma ferramenta de organização e controle de informações e não garante resultados financeiros.
+
+---
 
 ## Desenvolvedor
 
@@ -93,4 +310,13 @@ O BetPilot é uma ferramenta de organização e controle e não garante resultad
 
 Bacharel em Ciência e Tecnologia e graduando em Engenharia da Computação pela Universidade Federal do Maranhão (UFMA).
 
-[GitHub](https://github.com/wander3251) · [LinkedIn](https://www.linkedin.com/in/wandersoncampossoares/)
+Interesses profissionais:
+
+- Engenharia de Software.
+- Inteligência Artificial.
+- Sistemas Distribuídos.
+- Banco de Dados.
+- Automação de processos.
+- Desenvolvimento de soluções tecnológicas.
+
+[GitHub](https://github.com/wander3251) | [LinkedIn](https://www.linkedin.com/in/wandersoncampossoares/)
