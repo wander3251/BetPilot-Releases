@@ -25,6 +25,36 @@ O sistema combina uma aplicação desktop, bancos de dados relacionais, serviço
 
 Seu desenvolvimento é orientado por princípios de modularidade, integridade dos dados, confiabilidade, usabilidade e melhoria contínua.
 
+---
+
+## Demonstração visual
+
+### Dashboard
+
+Visão centralizada dos indicadores e operações, com recursos de privacidade para ocultação dos valores financeiros.
+
+![Dashboard](screenshots/Captura%20de%20tela%202026-12-09%20200218.png)
+
+### Motor de cálculos
+
+Interface de gerenciamento de operações integrada ao motor de regras de negócio.
+
+![Calculadora](screenshots/Captura%20de%20tela%202026-12-09%20200332.png)
+
+### Entrada rápida assistida por IA
+
+Interface para interpretação de informações em linguagem natural e preenchimento assistido.
+
+![Entrada rápida](screenshots/Captura%20de%20tela%202026-12-09%20200418.png)
+
+### Configurações e gerenciamento de dados
+
+Recursos de backup, restauração, arquivamento de dados e gerenciamento da integração com inteligência artificial.
+
+![Configurações](screenshots/Captura%20de%20tela%202026-12-09%20200454.png)
+
+---
+
 ## Principais funcionalidades
 
 - Dashboard com indicadores financeiros consolidados.
